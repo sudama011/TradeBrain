@@ -9,11 +9,7 @@ class SignalCard extends StatefulWidget {
   final Signal signal;
   final int index;
 
-  const SignalCard({
-    super.key,
-    required this.signal,
-    required this.index,
-  });
+  const SignalCard({super.key, required this.signal, required this.index});
 
   @override
   State<SignalCard> createState() => _SignalCardState();
@@ -38,169 +34,132 @@ class _SignalCardState extends State<SignalCard> {
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTap: () {
-        setState(() => isExpanded = !isExpanded);
-      },
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 300),
-        curve: Curves.easeInOut,
-        margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-        padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(
-          color: AppTheme.darkCard,
-          borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: AppTheme.borderColor, width: 1),
-          boxShadow: [
-            BoxShadow(
-              color: actionColor.withOpacity(0.15),
-              blurRadius: 12,
-              offset: const Offset(0, 4),
+          onTap: () {
+            setState(() => isExpanded = !isExpanded);
+          },
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 300),
+            curve: Curves.easeInOut,
+            margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+            padding: const EdgeInsets.all(16),
+            decoration: BoxDecoration(
+              color: AppTheme.darkCard,
+              borderRadius: BorderRadius.circular(12),
+              border: Border.all(color: AppTheme.borderColor, width: 1),
+              boxShadow: [
+                BoxShadow(color: actionColor.withValues(alpha: 0.15), blurRadius: 12, offset: const Offset(0, 4)),
+              ],
             ),
-          ],
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            // Header Row: Ticker + Action Badge
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
               children: [
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+                // Header Row: Ticker + Action Badge
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text(
-                      widget.signal.ticker,
-                      style: const TextStyle(
-                        fontSize: 20,
-                        fontWeight: FontWeight.bold,
-                        color: AppTheme.textPrimary,
-                      ),
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          widget.signal.ticker,
+                          style: const TextStyle(
+                            fontSize: 20,
+                            fontWeight: FontWeight.bold,
+                            color: AppTheme.textPrimary,
+                          ),
+                        ),
+                        Text(
+                          DateFormat('MMM dd, yyyy • hh:mm a').format(widget.signal.createdAt),
+                          style: const TextStyle(fontSize: 12, color: AppTheme.textSecondary),
+                        ),
+                      ],
                     ),
-                    Text(
-                      DateFormat('MMM dd, yyyy • hh:mm a')
-                          .format(widget.signal.createdAt),
-                      style: const TextStyle(
-                        fontSize: 12,
-                        color: AppTheme.textSecondary,
+                    Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                      decoration: BoxDecoration(
+                        color: actionColor.withValues(alpha: 0.15),
+                        borderRadius: BorderRadius.circular(8),
+                        border: Border.all(color: actionColor.withValues(alpha: 0.5)),
+                      ),
+                      child: Text(
+                        widget.signal.action,
+                        style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: actionColor),
                       ),
                     ),
                   ],
                 ),
-                Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                  decoration: BoxDecoration(
-                    color: actionColor.withOpacity(0.15),
-                    borderRadius: BorderRadius.circular(8),
-                    border: Border.all(color: actionColor.withOpacity(0.5)),
-                  ),
-                  child: Text(
-                    widget.signal.action,
-                    style: TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w600,
-                      color: actionColor,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 16),
-            // Confidence Score with Progress Bar
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                const Text(
-                  'Confidence',
-                  style: TextStyle(
-                    fontSize: 12,
-                    color: AppTheme.textSecondary,
-                  ),
-                ),
-                Text(
-                  '${widget.signal.confidence}%',
-                  style: const TextStyle(
-                    fontSize: 14,
-                    fontWeight: FontWeight.w600,
-                    color: AppTheme.textPrimary,
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 8),
-            ClipRRect(
-              borderRadius: BorderRadius.circular(4),
-              child: LinearProgressIndicator(
-                value: widget.signal.confidence / 100,
-                backgroundColor: AppTheme.borderColor,
-                valueColor: AlwaysStoppedAnimation<Color>(actionColor),
-                minHeight: 6,
-              ),
-            ),
-            const SizedBox(height: 16),
-            // Price Information Grid
-            _buildPriceGrid(),
-            if (isExpanded) ...[
-              const SizedBox(height: 16),
-              // Expanded Content: Reasoning + URL
-              Container(
-                padding: const EdgeInsets.all(12),
-                decoration: BoxDecoration(
-                  color: AppTheme.darkBackground,
-                  borderRadius: BorderRadius.circular(8),
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+                const SizedBox(height: 16),
+                // Confidence Score with Progress Bar
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    const Text(
-                      'Reasoning',
-                      style: TextStyle(
-                        fontSize: 12,
-                        fontWeight: FontWeight.w600,
-                        color: AppTheme.textSecondary,
-                      ),
-                    ),
-                    const SizedBox(height: 8),
+                    const Text('Confidence', style: TextStyle(fontSize: 12, color: AppTheme.textSecondary)),
                     Text(
-                      widget.signal.reasoning,
-                      style: const TextStyle(
-                        fontSize: 14,
-                        color: AppTheme.textPrimary,
-                        height: 1.5,
-                      ),
+                      '${widget.signal.confidence}%',
+                      style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: AppTheme.textPrimary),
                     ),
-                    const SizedBox(height: 12),
-                    GestureDetector(
-                      onTap: () => _launchUrl(widget.signal.sourceUrl),
-                      child: Row(
-                        children: [
-                          Icon(
-                            Icons.open_in_new,
-                            size: 16,
-                            color: AppTheme.primaryAccent,
-                          ),
-                          const SizedBox(width: 8),
-                          Expanded(
-                            child: Text(
-                              'View Source',
-                              style: TextStyle(
-                                fontSize: 14,
-                                fontWeight: FontWeight.w500,
-                                color: AppTheme.primaryAccent,
-                                decoration: TextDecoration.underline,
+                  ],
+                ),
+                const SizedBox(height: 8),
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(4),
+                  child: LinearProgressIndicator(
+                    value: widget.signal.confidence / 100,
+                    backgroundColor: AppTheme.borderColor,
+                    valueColor: AlwaysStoppedAnimation<Color>(actionColor),
+                    minHeight: 6,
+                  ),
+                ),
+                const SizedBox(height: 16),
+                // Price Information Grid
+                _buildPriceGrid(),
+                if (isExpanded) ...[
+                  const SizedBox(height: 16),
+                  // Expanded Content: Reasoning + URL
+                  Container(
+                    padding: const EdgeInsets.all(12),
+                    decoration: BoxDecoration(color: AppTheme.darkBackground, borderRadius: BorderRadius.circular(8)),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Text(
+                          'Reasoning',
+                          style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: AppTheme.textSecondary),
+                        ),
+                        const SizedBox(height: 8),
+                        Text(
+                          widget.signal.reasoning,
+                          style: const TextStyle(fontSize: 14, color: AppTheme.textPrimary, height: 1.5),
+                        ),
+                        const SizedBox(height: 12),
+                        GestureDetector(
+                          onTap: () => _launchUrl(widget.signal.sourceUrl),
+                          child: Row(
+                            children: [
+                              Icon(Icons.open_in_new, size: 16, color: AppTheme.primaryAccent),
+                              const SizedBox(width: 8),
+                              Expanded(
+                                child: Text(
+                                  'View Source',
+                                  style: TextStyle(
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.w500,
+                                    color: AppTheme.primaryAccent,
+                                    decoration: TextDecoration.underline,
+                                  ),
+                                ),
                               ),
-                            ),
+                            ],
                           ),
-                        ],
-                      ),
+                        ),
+                      ],
                     ),
-                  ],
-                ),
-              ),
-            ],
-          ],
-        ),
-      ),
-    )
+                  ),
+                ],
+              ],
+            ),
+          ),
+        )
         .animate()
         .slideX(
           begin: -1,
@@ -208,9 +167,7 @@ class _SignalCardState extends State<SignalCard> {
           duration: Duration(milliseconds: 500 + (widget.index * 100)),
           curve: Curves.easeOut,
         )
-        .fadeIn(
-          duration: Duration(milliseconds: 500 + (widget.index * 100)),
-        );
+        .fadeIn(duration: Duration(milliseconds: 500 + (widget.index * 100)));
   }
 
   Widget _buildPriceGrid() {
@@ -235,27 +192,19 @@ class _SignalCardState extends State<SignalCard> {
       decoration: BoxDecoration(
         color: AppTheme.darkBackground,
         borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: AppTheme.borderColor.withOpacity(0.5)),
+        border: Border.all(color: AppTheme.borderColor.withValues(alpha: 0.5)),
       ),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Text(
             label,
-            style: const TextStyle(
-              fontSize: 11,
-              color: AppTheme.textSecondary,
-              fontWeight: FontWeight.w500,
-            ),
+            style: const TextStyle(fontSize: 11, color: AppTheme.textSecondary, fontWeight: FontWeight.w500),
           ),
           const SizedBox(height: 4),
           Text(
             price,
-            style: const TextStyle(
-              fontSize: 13,
-              fontWeight: FontWeight.w600,
-              color: AppTheme.textPrimary,
-            ),
+            style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: AppTheme.textPrimary),
             overflow: TextOverflow.ellipsis,
           ),
         ],
@@ -270,9 +219,7 @@ class _SignalCardState extends State<SignalCard> {
       }
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Could not open URL: $e')),
-        );
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Could not open URL: $e')));
       }
     }
   }

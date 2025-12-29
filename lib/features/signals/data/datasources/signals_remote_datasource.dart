@@ -15,13 +15,10 @@ class SignalsRemoteDataSourceImpl implements SignalsRemoteDataSource {
     try {
       // Use 10.0.2.2 for Android Emulator, localhost for iOS
       const String baseUrl = 'http://10.0.2.2:8000';
-      
+
       final response = await dio.get(
         '$baseUrl/api/v1/signals',
-        options: Options(
-          receiveTimeout: const Duration(seconds: 10),
-          sendTimeout: const Duration(seconds: 10),
-        ),
+        options: Options(receiveTimeout: const Duration(seconds: 10), sendTimeout: const Duration(seconds: 10)),
       );
 
       if (response.statusCode == 200) {

@@ -22,12 +22,7 @@ class ServiceLocator {
 
   void setup() {
     // Initialize Dio
-    _dio = Dio(
-      BaseOptions(
-        connectTimeout: const Duration(seconds: 10),
-        receiveTimeout: const Duration(seconds: 10),
-      ),
-    );
+    _dio = Dio(BaseOptions(connectTimeout: const Duration(seconds: 10), receiveTimeout: const Duration(seconds: 10)));
 
     // Data Sources
     _remoteDataSource = SignalsRemoteDataSourceImpl(dio: _dio);

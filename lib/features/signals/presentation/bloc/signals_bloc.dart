@@ -62,10 +62,7 @@ class SignalsBloc extends Bloc<SignalsEvent, SignalsState> {
     on<RefreshSignalsEvent>(_onRefreshSignals);
   }
 
-  Future<void> _onFetchSignals(
-    FetchSignalsEvent event,
-    Emitter<SignalsState> emit,
-  ) async {
+  Future<void> _onFetchSignals(FetchSignalsEvent event, Emitter<SignalsState> emit) async {
     emit(const SignalsLoading());
     try {
       final signals = await fetchSignalsUseCase();
@@ -75,10 +72,7 @@ class SignalsBloc extends Bloc<SignalsEvent, SignalsState> {
     }
   }
 
-  Future<void> _onRefreshSignals(
-    RefreshSignalsEvent event,
-    Emitter<SignalsState> emit,
-  ) async {
+  Future<void> _onRefreshSignals(RefreshSignalsEvent event, Emitter<SignalsState> emit) async {
     try {
       final signals = await fetchSignalsUseCase();
       emit(SignalsLoaded(signals: signals));

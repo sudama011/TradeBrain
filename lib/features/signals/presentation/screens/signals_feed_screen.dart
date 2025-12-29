@@ -30,18 +30,13 @@ class _SignalsFeedScreenState extends State<SignalsFeedScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Trading Signals'),
-        elevation: 0,
-      ),
+      appBar: AppBar(title: const Text('Trading Signals'), elevation: 0),
       body: BlocBuilder<SignalsBloc, SignalsState>(
         builder: (context, state) {
           // Loading State
           if (state is SignalsLoading) {
             return const Center(
-              child: CircularProgressIndicator(
-                valueColor: AlwaysStoppedAnimation<Color>(AppTheme.primaryAccent),
-              ),
+              child: CircularProgressIndicator(valueColor: AlwaysStoppedAnimation<Color>(AppTheme.primaryAccent)),
             );
           }
 
@@ -69,10 +64,7 @@ class _SignalsFeedScreenState extends State<SignalsFeedScreen> {
                 itemCount: state.signals.length,
                 padding: const EdgeInsets.symmetric(vertical: 16),
                 itemBuilder: (context, index) {
-                  return SignalCard(
-                    signal: state.signals[index],
-                    index: index,
-                  );
+                  return SignalCard(signal: state.signals[index], index: index);
                 },
               ),
             );
@@ -90,28 +82,14 @@ class _SignalsFeedScreenState extends State<SignalsFeedScreen> {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(
-            Icons.trending_up,
-            size: 64,
-            color: AppTheme.textSecondary.withOpacity(0.5),
-          ),
+          Icon(Icons.trending_up, size: 64, color: AppTheme.textSecondary.withValues(alpha: 0.5)),
           const SizedBox(height: 16),
           const Text(
             'No signals yet',
-            style: TextStyle(
-              fontSize: 18,
-              fontWeight: FontWeight.w500,
-              color: AppTheme.textSecondary,
-            ),
+            style: TextStyle(fontSize: 18, fontWeight: FontWeight.w500, color: AppTheme.textSecondary),
           ),
           const SizedBox(height: 8),
-          const Text(
-            'Pull down to refresh',
-            style: TextStyle(
-              fontSize: 14,
-              color: AppTheme.textSecondary,
-            ),
-          ),
+          const Text('Pull down to refresh', style: TextStyle(fontSize: 14, color: AppTheme.textSecondary)),
         ],
       ),
     );
@@ -122,19 +100,11 @@ class _SignalsFeedScreenState extends State<SignalsFeedScreen> {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(
-            Icons.error_outline,
-            size: 64,
-            color: AppTheme.sellColor.withOpacity(0.6),
-          ),
+          Icon(Icons.error_outline, size: 64, color: AppTheme.sellColor.withValues(alpha: 0.6)),
           const SizedBox(height: 16),
           const Text(
             'Unable to fetch signals',
-            style: TextStyle(
-              fontSize: 18,
-              fontWeight: FontWeight.w500,
-              color: AppTheme.textPrimary,
-            ),
+            style: TextStyle(fontSize: 18, fontWeight: FontWeight.w500, color: AppTheme.textPrimary),
           ),
           const SizedBox(height: 8),
           Padding(
@@ -142,11 +112,7 @@ class _SignalsFeedScreenState extends State<SignalsFeedScreen> {
             child: Text(
               message,
               textAlign: TextAlign.center,
-              style: const TextStyle(
-                fontSize: 14,
-                color: AppTheme.textSecondary,
-                height: 1.5,
-              ),
+              style: const TextStyle(fontSize: 14, color: AppTheme.textSecondary, height: 1.5),
             ),
           ),
           const SizedBox(height: 24),
@@ -160,9 +126,7 @@ class _SignalsFeedScreenState extends State<SignalsFeedScreen> {
               backgroundColor: AppTheme.primaryAccent,
               foregroundColor: AppTheme.textPrimary,
               padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 12),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(8),
-              ),
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
             ),
           ),
         ],
