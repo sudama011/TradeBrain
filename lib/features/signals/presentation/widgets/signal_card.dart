@@ -134,10 +134,10 @@ class _SignalCardState extends State<SignalCard> {
                         const SizedBox(height: 12),
                         GestureDetector(
                           onTap: () => _launchUrl(widget.signal.sourceUrl),
-                          child: Row(
+                          child: const Row(
                             children: [
                               Icon(Icons.open_in_new, size: 16, color: AppTheme.primaryAccent),
-                              const SizedBox(width: 8),
+                              SizedBox(width: 8),
                               Expanded(
                                 child: Text(
                                   'View Source',

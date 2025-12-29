@@ -27,7 +27,7 @@ class AppTheme {
         centerTitle: true,
         titleTextStyle: GoogleFonts.inter(fontSize: 20, fontWeight: FontWeight.w600, color: textPrimary),
       ),
-      colorScheme: ColorScheme.dark(
+      colorScheme: const ColorScheme.dark(
         primary: primaryAccent,
         secondary: buyColor,
         surface: darkCard,
